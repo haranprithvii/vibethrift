@@ -19,6 +19,14 @@ it is applied.
 > plans. The VS Code/Cursor extension is the editor-native workflow for
 > reviewable edits and optional test execution.
 
+## Built with Codex and GPT-5.6
+
+Codex and GPT-5.6 were used to plan, implement, test, debug, refine,
+document, and demo VibeThrift. In the product, GPT-5.6 is the final
+coding-reasoning model: it receives a focused evidence brief to produce the
+implementation-ready result. Mercury 2 is the diffusion-language-model
+investigator that analyzes bounded broad context before that focused handoff.
+
 ## What happens in a run
 
 1. VibeThrift scans supported text and source files in a local repository.
@@ -213,5 +221,4 @@ scanner, cost model, provider payloads, or extension workflow.
 
 ## License
 
-This pre-release is provided under the terms in [LICENSE](LICENSE). Choose an
-open-source license before publishing to a public extension marketplace.
+VibeThrift is available under the [MIT License](LICENSE).

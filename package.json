@@ -2,6 +2,7 @@
   "name": "vibethrift",
   "version": "0.1.11",
   "private": true,
+  "license": "MIT",
   "description": "Local-first, evidence-backed context routing for AI-assisted coding.",
   "type": "module",
   "bin": {
