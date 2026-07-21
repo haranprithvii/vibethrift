@@ -9,39 +9,93 @@
   "engines": {
     "vscode": "^1.90.0"
   },
-  "categories": ["Other", "Machine Learning"],
-  "keywords": ["coding agent", "tokens", "cost", "context", "diffusion"],
-  "activationEvents": ["onView:vibethrift.chat"],
+  "categories": [
+    "Other",
+    "Machine Learning"
+  ],
+  "keywords": [
+    "coding agent",
+    "tokens",
+    "cost",
+    "context",
+    "diffusion"
+  ],
+  "activationEvents": [
+    "onView:vibethrift.chat"
+  ],
   "main": "./extension.js",
   "contributes": {
     "commands": [
-      { "command": "vibethrift.openChat", "title": "VibeThrift: Open Chat", "icon": "$(comment-discussion)" },
-      { "command": "vibethrift.runTask", "title": "VibeThrift: Run Focused Task", "icon": "$(sparkle)" },
-      { "command": "vibethrift.configureKeys", "title": "VibeThrift: Configure Provider Keys", "icon": "$(key)" },
-      { "command": "vibethrift.clearProviderKeys", "title": "VibeThrift: Remove Provider Keys", "icon": "$(trash)" },
-      { "command": "vibethrift.showUsage", "title": "VibeThrift: Show Saved Usage", "icon": "$(graph)" },
-      { "command": "vibethrift.clearUsage", "title": "VibeThrift: Clear Saved Usage" }
+      {
+        "command": "vibethrift.openChat",
+        "title": "VibeThrift: Open Chat",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "vibethrift.runTask",
+        "title": "VibeThrift: Run Focused Task",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "vibethrift.configureKeys",
+        "title": "VibeThrift: Configure Provider Keys",
+        "icon": "$(key)"
+      },
+      {
+        "command": "vibethrift.clearProviderKeys",
+        "title": "VibeThrift: Remove Provider Keys",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "vibethrift.showUsage",
+        "title": "VibeThrift: Show Saved Usage",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "vibethrift.clearUsage",
+        "title": "VibeThrift: Clear Saved Usage"
+      }
     ],
     "menus": {
       "editor/context": [
-        { "command": "vibethrift.runTask", "group": "navigation@20" }
+        {
+          "command": "vibethrift.runTask",
+          "group": "navigation@20"
+        }
       ],
       "commandPalette": [
-        { "command": "vibethrift.clearUsage", "when": "false" },
-        { "command": "vibethrift.clearProviderKeys" }
+        {
+          "command": "vibethrift.clearUsage",
+          "when": "false"
+        },
+        {
+          "command": "vibethrift.clearProviderKeys"
+        }
       ]
     },
     "views": {
       "vibethrift": [
-        { "id": "vibethrift.chat", "name": "VibeThrift Chat", "type": "webview" }
+        {
+          "id": "vibethrift.chat",
+          "name": "VibeThrift Chat",
+          "type": "webview"
+        }
       ],
       "explorer": [
-        { "id": "vibethrift.runs", "name": "VibeThrift Runs", "when": "workspaceFolderCount > 0" }
+        {
+          "id": "vibethrift.runs",
+          "name": "VibeThrift Runs",
+          "when": "workspaceFolderCount > 0"
+        }
       ]
     },
     "viewsContainers": {
       "activitybar": [
-        { "id": "vibethrift", "title": "VibeThrift", "icon": "media/vibethrift.svg" }
+        {
+          "id": "vibethrift",
+          "title": "VibeThrift",
+          "icon": "media/vibethrift.svg"
+        }
       ]
     },
     "configuration": {
@@ -50,7 +104,11 @@
         "vibethrift.contextMode": {
           "type": "string",
           "default": "balanced",
-          "enum": ["cheap", "balanced", "thorough"],
+          "enum": [
+            "cheap",
+            "balanced",
+            "thorough"
+          ],
           "enumDescriptions": [
             "35,000 broad-context tokens and 800 focused GPT evidence tokens.",
             "110,000 broad-context tokens and 1,200 focused GPT evidence tokens.",
@@ -83,5 +141,13 @@
   "scripts": {
     "check": "node --check extension.js && node check-webview.js",
     "package": "npx --yes @vscode/vsce@latest package --allow-missing-repository --out vibethrift.vsix"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/haranprithvii/vibethrift.git"
+  },
+  "homepage": "https://github.com/haranprithvii/vibethrift",
+  "bugs": {
+    "url": "https://github.com/haranprithvii/vibethrift/issues"
   }
 }
