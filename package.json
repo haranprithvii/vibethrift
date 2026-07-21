@@ -1,0 +1,20 @@
+{
+  "name": "vibethrift",
+  "version": "0.1.11",
+  "private": true,
+  "description": "Local-first, evidence-backed context routing for AI-assisted coding.",
+  "type": "module",
+  "bin": {
+    "vibethrift": "./bin/vibethrift.js"
+  },
+  "scripts": {
+    "test": "node --test test/agent.test.js test/context.test.js test/costs.test.js test/dashboard.test.js test/demo-readiness.test.js test/demos.test.js test/env.test.js test/providers.test.js",
+    "check": "for file in bin/vibethrift.js src/*.js; do node --check \"$file\" || exit 1; done && npm run check --prefix extension",
+    "test:all": "npm run check && npm test",
+    "brief": "node ./bin/vibethrift.js brief",
+    "dashboard": "node ./bin/vibethrift.js dashboard"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

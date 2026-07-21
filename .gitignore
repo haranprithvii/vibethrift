@@ -1,0 +1,21 @@
+# Local dependencies, credentials, and run history.
+node_modules/
+.vibethrift/
+.env*
+!.env.example
+.venv/
+.DS_Store
+
+# Generated build, demo, and submission artifacts.
+dist/
+coverage/
+output/
+outputs/
+tmp/
+work/
+demo-repos/
+assets/
+scripts/
+extension/*.vsix
+__pycache__/
+*.py[cod]

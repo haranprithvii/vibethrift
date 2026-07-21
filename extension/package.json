@@ -1,0 +1,87 @@
+{
+  "name": "vibethrift",
+  "displayName": "VibeThrift",
+  "description": "Evidence-backed context reduction for coding tasks in VS Code and Cursor.",
+  "version": "0.1.11",
+  "publisher": "vibethrift-local",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other", "Machine Learning"],
+  "keywords": ["coding agent", "tokens", "cost", "context", "diffusion"],
+  "activationEvents": ["onView:vibethrift.chat"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "vibethrift.openChat", "title": "VibeThrift: Open Chat", "icon": "$(comment-discussion)" },
+      { "command": "vibethrift.runTask", "title": "VibeThrift: Run Focused Task", "icon": "$(sparkle)" },
+      { "command": "vibethrift.configureKeys", "title": "VibeThrift: Configure Provider Keys", "icon": "$(key)" },
+      { "command": "vibethrift.clearProviderKeys", "title": "VibeThrift: Remove Provider Keys", "icon": "$(trash)" },
+      { "command": "vibethrift.showUsage", "title": "VibeThrift: Show Saved Usage", "icon": "$(graph)" },
+      { "command": "vibethrift.clearUsage", "title": "VibeThrift: Clear Saved Usage" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "vibethrift.runTask", "group": "navigation@20" }
+      ],
+      "commandPalette": [
+        { "command": "vibethrift.clearUsage", "when": "false" },
+        { "command": "vibethrift.clearProviderKeys" }
+      ]
+    },
+    "views": {
+      "vibethrift": [
+        { "id": "vibethrift.chat", "name": "VibeThrift Chat", "type": "webview" }
+      ],
+      "explorer": [
+        { "id": "vibethrift.runs", "name": "VibeThrift Runs", "when": "workspaceFolderCount > 0" }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "vibethrift", "title": "VibeThrift", "icon": "media/vibethrift.svg" }
+      ]
+    },
+    "configuration": {
+      "title": "VibeThrift",
+      "properties": {
+        "vibethrift.contextMode": {
+          "type": "string",
+          "default": "balanced",
+          "enum": ["cheap", "balanced", "thorough"],
+          "enumDescriptions": [
+            "35,000 broad-context tokens and 800 focused GPT evidence tokens.",
+            "110,000 broad-context tokens and 1,200 focused GPT evidence tokens.",
+            "220,000 broad-context tokens and 2,500 focused GPT evidence tokens."
+          ],
+          "description": "Preset that controls the default broad-context cap and focused GPT evidence budget."
+        },
+        "vibethrift.broadContextLimit": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 500000,
+          "description": "Custom broad repository-context cap in estimated tokens. Set 0 to use the selected context mode."
+        },
+        "vibethrift.contextBudget": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 30000,
+          "description": "Custom maximum estimated tokens sent to GPT-5.6 as focused evidence. Set 0 to use the selected context mode."
+        },
+        "vibethrift.runTestsAfterApply": {
+          "type": "boolean",
+          "default": false,
+          "description": "Run an allowlisted suggested test command locally after edits are applied and show its result in VibeThrift."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check": "node --check extension.js && node check-webview.js",
+    "package": "npx --yes @vscode/vsce@latest package --allow-missing-repository --out vibethrift.vsix"
+  }
+}
