@@ -3,7 +3,7 @@
   "displayName": "VibeThrift",
   "description": "Evidence-backed context reduction for coding tasks in VS Code and Cursor.",
   "version": "0.1.11",
-  "publisher": "vibethrift-local",
+  "publisher": "haranprithvii",
   "license": "MIT",
   "private": true,
   "engines": {
